@@ -1,0 +1,78 @@
+<html>
+<head>
+    <meta name="author" content="Золотарев Александр Евгеньевич">
+    <meta name="keywords" content="спойлер, JavaScript, DOM">
+    <meta name="description" content="Страница со спойлером">
+    <meta http-equiv="content-type" content="text/html;">
+    <title>Спойлер</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .container {
+            width: 800px;
+            margin: 20px auto;
+            border: 1px solid black;
+            padding: 20px;
+            text-align: left;
+        }
+        #spoyler {
+            font: 10px Verdana, Geneva, sans-serif;
+            background: #999;
+            padding: 5px;
+            border: 1px solid black;
+            margin-left: 20px;
+            display: none;
+        }
+        .spoiler-box {
+            text-align: center;
+            margin: 10px 0;
+        }
+    </style>
+    
+    <script>
+        function spoyler() {
+            var button = document.getElementById('b1');
+            var split = document.getElementById('spoyler');
+            if (button.value == '+') {
+                split.style.display = 'block';
+                button.value = '-';
+            } else {
+                split.style.display = 'none';
+                button.value = '+';
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h1 align="center">Страница со спойлером</h1>
+        <p align="center"><strong>Студент:</strong> Золотарев Александр Евгеньевич</p>
+        
+        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim.</p>
+        
+        <div class="spoiler-box">
+            <input id="b1" type="button" value="+">
+        </div>
+        
+        <div id="spoyler">
+            <strong>Скрытый текст:</strong><br>
+            Душа моя озарена неземной радостью, как эти чудесные весенние утра, которыми я наслаждаюсь от всего сердца. Я совсем один и блаженствую в здешнем краю, словно созданном для таких, как я. Я так счастлив, мой друг, так упоен ощущением покоя, что искусство мое страдает от этого. Ни одного штриха не мог бы я сделать, а никогда не был таким большим художником, как в эти минуты.
+        </div>
+        
+        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.</p>
+        
+        <hr>
+        <p align="center"><a href="index.html">На главную</a></p>
+        <p align="center">(c) Золотарев Александр Евгеньевич</p>
+    </div>
+    
+    <script>
+        document.getElementById('b1').onclick = spoyler;
+    </script>
+
+</body>
+</html>

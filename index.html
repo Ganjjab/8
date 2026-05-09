@@ -1,0 +1,150 @@
+<html>
+<head>
+    <meta name="author" content="Золотарев Александр Евгеньевич">
+    <meta name="keywords" content="лабораторная, работа, DOM, JavaScript">
+    <meta name="description" content="Главная страница">
+    <meta http-equiv="content-type" content="text/html;">
+    <title>Главная страница</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .main-table {
+            width: 800px;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        .main-table td, .main-table th {
+            border: 1px solid black;
+            padding: 10px;
+            vertical-align: top;
+        }
+        .header {
+            background: #ddd;
+            font-weight: bold;
+            text-align: center;
+        }
+        .nav {
+            width: 200px;
+            text-align: left;
+        }
+        .nav ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .content {
+            text-align: center;
+        }
+        .footer {
+            text-align: center;
+            background: #ddd;
+        }
+        select, input {
+            margin: 5px;
+            padding: 5px;
+        }
+        #modal {
+            background-color: rgba(0,0,0,0.5);
+            height: 100%;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+        #modal form {
+            margin: 100px auto;
+            padding: 20px;
+            width: 300px;
+            background: white;
+            border: 2px solid black;
+            text-align: center;
+        }
+    </style>
+    
+    <script>
+        function colors() {
+            var color = document.getElementsByName('D1')[0];
+            document.body.style.backgroundColor = color.value;
+            var opt = document.getElementsByTagName('option');
+            var text = opt[color.selectedIndex].innerHTML;
+            var span = document.getElementById('currentColor');
+            span.innerHTML = 'Текущий цвет - ' + text;
+        }
+        
+        function register() {
+            document.getElementById('modal').style.display = 'block';
+        }
+        
+        function post() {
+            document.getElementById('modal').style.display = 'none';
+        }
+    </script>
+</head>
+<body>
+
+    <table class="main-table">
+        <tr>
+            <td colspan="2" class="header">
+                Лабораторная работа №6
+            </td>
+        </tr>
+        
+        <tr>
+            <td class="nav">
+                <strong>Навигация</strong>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="dom.html">Работа с DOM</a></li>
+                    <li><a href="spoyler.html">Спойлер</a></li>
+                    <li><a href="table.html">Таблица</a></li>
+                </ul>
+                <hr>
+                <strong>Ссылки</strong>
+                <ul>
+                    <li><a href="https://yandex.ru" target="_blank">Яндекс</a></li>
+                    <li><a href="https://google.ru" target="_blank">Google</a></li>
+                </ul>
+            </td>
+            <td class="content">
+                <strong>Главная страница</strong><br><br>
+                Студент: Золотарев Александр Евгеньевич<br>
+                Группа: ИВТ-25<br><br>
+                <hr>
+                <span id="currentColor"><strong>Текущий цвет - красный</strong></span><br>
+                <select name="D1" onchange="colors()">
+                    <option value="#FFAAA4" selected>красный</option>
+                    <option value="#82FFA2">зеленый</option>
+                    <option value="#91C8FF">голубой</option>
+                    <option value="#FFFF99">желтый</option>
+                </select>
+                <hr>
+                <strong>Регистрация</strong><br>
+                <input type="button" value="Регистрация" onclick="register()">
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="2" class="footer">
+                (c) Золотарев Александр Евгеньевич
+            </td>
+        </tr>
+    </table>
+    
+    <div id="modal">
+        <form name="form1" action="" method="get">
+            <strong>Регистрация</strong><br><br>
+            <table border="0" width="100%">
+                <tr><td>Логин:</td><td><input name="login" type="text"></td></tr>
+                <tr><td>Пароль:</td><td><input name="pwd" type="password"></td></tr>
+                <tr><td>e-mail:</td><td><input name="email" type="text"></td></tr>
+                <tr><td colspan="2"><input type="button" value="Записать" onclick="post()"></td></tr>
+            </table>
+        </form>
+    </div>
+
+</body>
+</html>

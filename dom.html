@@ -1,0 +1,144 @@
+<html>
+<head>
+    <meta name="author" content="Золотарев Александр Евгеньевич">
+    <meta name="keywords" content="DOM, JavaScript, лабораторная">
+    <meta name="description" content="Работа с DOM деревом документа">
+    <meta http-equiv="content-type" content="text/html;">
+    <title>Работа с DOM</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .container {
+            width: 800px;
+            margin: 20px auto;
+            border: 1px solid black;
+            padding: 20px;
+            text-align: left;
+        }
+        .color {
+            background-color: gray;
+        }
+        .task-box {
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        hr {
+            margin: 20px 0;
+        }
+    </style>
+    
+    <script>
+        function format() {
+            var opt = document.getElementsByName('R1');
+            var key = 0;
+            for (var i = 0; i < opt.length; i++) {
+                if (opt[i].checked) { key = i; break; }
+            }
+            
+            switch (key) {
+                case 0:
+                    var p = document.getElementsByTagName('p');
+                    for (var i = 0; i < p.length; i++) {
+                        if (i % 2 == 0) p[i].className = 'color';
+                    }
+                    break;
+                case 1:
+                    var ul = document.getElementsByTagName('ul');
+                    for (var i = 0; i < ul.length; i++) {
+                        if (ul[i].children[0]) ul[i].children[0].style.fontSize = '28px';
+                    }
+                    break;
+                case 2:
+                    var ul = document.getElementsByTagName('ul');
+                    for (var i = 0; i < ul.length; i++) {
+                        var li = ul[i].getElementsByTagName('li');
+                        for (var j = 0; j < li.length; j++) {
+                            if (j % 2 == 0) li[j].style.border = 'solid 1px red';
+                        }
+                    }
+                    break;
+                case 3:
+                    var span = document.getElementsByTagName('span');
+                    var text = prompt('Введите текст:');
+                    if (text != null && text != '') {
+                        for (var i = 0; i < span.length; i++) {
+                            span[i].innerHTML = text;
+                            span[i].style.color = 'blue';
+                        }
+                    }
+                    break;
+            }
+        }
+        
+        function append() {
+            var ul = document.getElementsByTagName('ul');
+            var lastUl = ul[ul.length - 1];
+            var text = prompt('Введите текст для нового пункта:');
+            if (text != '' && text != null) {
+                var li = document.createElement('li');
+                li.innerHTML = text;
+                lastUl.appendChild(li);
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h1 align="center">Работа с DOM деревом документа</h1>
+        <p align="center"><strong>Студент:</strong> Золотарев Александр Евгеньевич</p>
+        
+        <h2>История JavaScript</h2>
+        
+        <p>В 1992 году компания Nombas начала разработку встраиваемого скриптового языка Cmm (Си-минус-минус), который, по замыслу разработчиков, должен был стать достаточно мощным, чтобы заменить макросы. Главным отличием от Си была работа с памятью.</p>
+
+        <p>В новом языке всё управление памятью осуществлялось автоматически: не было необходимости создавать буферы, объявлять переменные, осуществлять преобразование типов. Cmm был переименован в ScriptEase, поскольку исходное название звучало слишком негативно, а упоминание в нём Си "отпугивало" людей.</p>
+
+        <p>Менеджмент разработки браузера Netscape был убеждён, что браузер должен поддерживать язык программирования, встраиваемый в <span>HTML</span>-код страницы. Так началась история JavaScript.</p>
+
+        <p>Несмотря на схожий с Си синтаксис, JavaScript имеет коренные отличия:</p>
+
+        <ul>
+            <li>объекты, с возможностью интроспекции</li>
+            <li>функции как объекты первого класса</li>
+            <li>автоматическое приведение типов</li>
+            <li>автоматическая сборка мусора</li>
+            <li>анонимные функции</li>
+        </ul>
+
+        <p>Объектная модель документа — интерфейс программирования приложений для <span>HTML</span> и XML-документов. Согласно DOM, документ может быть представлен в виде дерева объектов, что позволяет:</p>
+
+        <ul>
+            <li>генерация и добавление узлов</li>
+            <li>получение узлов</li>
+            <li>изменение узлов</li>
+            <li>изменение связей между узлами</li>
+            <li>удаление узлов</li>
+        </ul>
+
+        <div class="task-box">
+            <strong>Выберите операцию:</strong><br><br>
+            <input type="radio" name="R1" checked> 1. Окрасить нечетные абзацы серым<br>
+            <input type="radio" name="R1"> 2. Первые строки списков - 28px<br>
+            <input type="radio" name="R1"> 3. Нечетные элементы списков в красную рамку<br>
+            <input type="radio" name="R1"> 4. Заменить текст в span<br><br>
+            <input type="button" value="Выполнить" onclick="format()">
+        </div>
+        
+        <div class="task-box">
+            <strong>Добавление элемента в список</strong><br><br>
+            <input type="button" value="Добавить пункт в последний список" onclick="append()">
+        </div>
+        
+        <hr>
+        <p align="center"><a href="index.html">На главную</a></p>
+        <p align="center">(c) Золотарев Александр Евгеньевич</p>
+    </div>
+
+</body>
+</html>

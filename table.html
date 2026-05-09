@@ -1,0 +1,96 @@
+<html>
+<head>
+    <meta name="author" content="Золотарев Александр Евгеньевич">
+    <meta name="keywords" content="таблица, JavaScript, сумма">
+    <meta name="description" content="Таблица с числовыми данными">
+    <meta http-equiv="content-type" content="text/html;">
+    <title>Таблица с числами</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .container {
+            width: 500px;
+            margin: 20px auto;
+            border: 1px solid black;
+            padding: 20px;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        td {
+            border: 1px solid black;
+            padding: 5px 10px;
+            text-align: center;
+        }
+    </style>
+    
+    <script>
+        function cols() {
+            var tbl = document.getElementById('tbl1');
+            var row = tbl.getElementsByTagName('tr');
+            
+            for (var i = 0; i < row.length; i++) {
+                var col = row[i].getElementsByTagName('td');
+                var s = 0;
+                
+                for (var j = 0; j < col.length - 1; j++) {
+                    s += parseInt(col[j].innerHTML);
+                }
+                col[col.length - 1].innerHTML = s;
+                
+                if (s % 2 == 0) {
+                    row[i].style.backgroundColor = 'lightgray';
+                } else {
+                    row[i].style.backgroundColor = 'lightblue';
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Таблица с числовыми данными</h1>
+        <p><strong>Студент:</strong> Золотарев Александр Евгеньевич</p>
+        
+        <table id="tbl1" border="1">
+            <tr>
+                <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>Сумма</td>
+            </tr>
+            <tr>
+                <td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>Сумма</td>
+            </tr>
+            <tr>
+                <td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>Сумма</td>
+            </tr>
+            <tr>
+                <td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>Сумма</td>
+            </tr>
+            <tr>
+                <td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>Сумма</td>
+            </tr>
+            <tr>
+                <td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>Сумма</td>
+            </tr>
+            <tr>
+                <td>31</td><td>32</td><td>33</td><td>34</td><td>35</td><td>Сумма</td>
+            </tr>
+            <tr>
+                <td>36</td><td>37</td><td>38</td><td>39</td><td>40</td><td>Сумма</td>
+            </tr>
+        </table>
+        
+        <br>
+        <input type="button" value="Подсчитать суммы" onclick="cols()">
+        
+        <hr>
+        <p><a href="index.html">На главную</a></p>
+        <p>(c) Золотарев Александр Евгеньевич</p>
+    </div>
+
+</body>
+</html>
